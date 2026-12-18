@@ -3,16 +3,16 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quietude — Tinnitus Relief</title>
+  <title>Kwjet — Tinnitus Relief</title>
   <meta name="description" content="Offline-friendly tinnitus sound mixer, frequency matcher, notch filter, and sleep timer." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Quietude" />
+  <meta name="apple-mobile-web-app-title" content="Kwjet" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="" />
-  <link id="apple-icon" rel="apple-touch-icon" href="" />
-  <link id="pwa-manifest" rel="manifest" href="" />
+  <link id="apple-icon" rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
   <style>
     :root {
       --bg: #0f172a;
@@ -73,7 +73,7 @@
           <circle cx="32" cy="32" r="10" fill="#2dd4bf" opacity="0.85" />
         </svg>
         <div>
-          <h1>Quietude</h1>
+          <h1>Kwjet</h1>
           <p>Offline-friendly tinnitus sound relief</p>
         </div>
       </div>
@@ -141,44 +141,19 @@
   </div>
 
   <script>
-    (function setupPwa() {
+    (function setupFaviconAndSw() {
       const svg = document.getElementById("logo-svg").outerHTML;
-      const iconUri = "data:image/svg+xml," + encodeURIComponent(svg);
-      document.getElementById("favicon").href = iconUri;
-      document.getElementById("apple-icon").href = iconUri;
+      document.getElementById("favicon").href = "data:image/svg+xml," + encodeURIComponent(svg);
 
-      if (location.protocol === "https:" || location.hostname === "localhost") {
-        const manifest = {
-          name: "Quietude",
-          short_name: "Quietude",
-          start_url: "./",
-          display: "standalone",
-          background_color: "#0f172a",
-          theme_color: "#0f172a",
-          icons: [{ src: iconUri, sizes: "any", type: "image/svg+xml" }]
-        };
-        const mBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-        document.getElementById("pwa-manifest").href = URL.createObjectURL(mBlob);
-
-        if ("serviceWorker" in navigator) {
-          const swCode = `
-            const CACHE = "quietude-inline-v1";
-            self.addEventListener("install", e => {
-              e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
-              self.skipWaiting();
-            });
-            self.addEventListener("fetch", e => {
-              e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-            });
-          `;
-          const swUrl = URL.createObjectURL(new Blob([swCode], { type: "application/javascript" }));
-          navigator.serviceWorker.register(swUrl).catch(() => {});
-        }
+      if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
     })();
 
     let ctx, masterGain, analyser, toneOsc, toneGain, notchNode, timerEnd = null, fadeStarted = false;
     const channels = {};
+    const CUSTOM_MIX_KEY = "kwjet_custom_mix";
+    const LEGACY_MIX_KEY = "quietude_custom_mix";
 
     function makeNoiseBuffer(context, type) {
       const len = context.sampleRate * 4;
@@ -343,11 +318,14 @@
         brown: Number(document.getElementById("vol-brown").value),
         wind: Number(document.getElementById("vol-wind").value)
       };
-      localStorage.setItem("quietude_custom_mix", JSON.stringify(mix));
+      localStorage.setItem(CUSTOM_MIX_KEY, JSON.stringify(mix));
     });
     document.getElementById("load-custom").addEventListener("click", () => {
-      const raw = localStorage.getItem("quietude_custom_mix");
-      if (raw) applyMix(JSON.parse(raw));
+      const raw = localStorage.getItem(CUSTOM_MIX_KEY) || localStorage.getItem(LEGACY_MIX_KEY);
+      if (!raw) return;
+      try {
+        applyMix(JSON.parse(raw));
+      } catch (_) {}
     });
 
     const sleepSelect = document.getElementById("sleep-minutes");
