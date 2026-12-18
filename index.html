@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kwjet — Tinnitus Relief</title>
+  <title>Quietude — Tinnitus Relief</title>
   <meta name="description" content="Offline-friendly tinnitus sound mixer, frequency matcher, notch filter, and sleep timer." />
   <meta name="theme-color" content="#0f172a" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="Kwjet" />
+  <meta name="apple-mobile-web-app-title" content="Quietude" />
   <link id="favicon" rel="icon" type="image/svg+xml" href="" />
   <link id="apple-icon" rel="apple-touch-icon" href="" />
   <link id="pwa-manifest" rel="manifest" href="" />
@@ -73,7 +73,7 @@
           <circle cx="32" cy="32" r="10" fill="#2dd4bf" opacity="0.85" />
         </svg>
         <div>
-          <h1>Kwjet</h1>
+          <h1>Quietude</h1>
           <p>Offline-friendly tinnitus sound relief</p>
         </div>
       </div>
@@ -149,8 +149,8 @@
 
       if (location.protocol === "https:" || location.hostname === "localhost") {
         const manifest = {
-          name: "Kwjet",
-          short_name: "Kwjet",
+          name: "Quietude",
+          short_name: "Quietude",
           start_url: "./",
           display: "standalone",
           background_color: "#0f172a",
@@ -162,7 +162,7 @@
 
         if ("serviceWorker" in navigator) {
           const swCode = `
-            const CACHE = "kwjet-inline-v2";
+            const CACHE = "quietude-inline-v1";
             self.addEventListener("install", e => {
               e.waitUntil(caches.open(CACHE).then(c => c.addAll(["./"])));
               self.skipWaiting();
@@ -179,8 +179,6 @@
 
     let ctx, masterGain, analyser, toneOsc, toneGain, notchNode, timerEnd = null, fadeStarted = false;
     const channels = {};
-    const CUSTOM_MIX_KEY = "kwjet_custom_mix";
-    const LEGACY_MIX_KEY = "quietude_custom_mix";
 
     function makeNoiseBuffer(context, type) {
       const len = context.sampleRate * 4;
@@ -345,14 +343,11 @@
         brown: Number(document.getElementById("vol-brown").value),
         wind: Number(document.getElementById("vol-wind").value)
       };
-      localStorage.setItem(CUSTOM_MIX_KEY, JSON.stringify(mix));
+      localStorage.setItem("quietude_custom_mix", JSON.stringify(mix));
     });
     document.getElementById("load-custom").addEventListener("click", () => {
-      const raw = localStorage.getItem(CUSTOM_MIX_KEY) || localStorage.getItem(LEGACY_MIX_KEY);
-      if (!raw) return;
-      try {
-        applyMix(JSON.parse(raw));
-      } catch (_) {}
+      const raw = localStorage.getItem("quietude_custom_mix");
+      if (raw) applyMix(JSON.parse(raw));
     });
 
     const sleepSelect = document.getElementById("sleep-minutes");
