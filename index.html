@@ -15,9 +15,9 @@
 
   <!-- Inline SVG App Icon (Data URI for Favicon & Apple Touch Icon) -->
   <link id="pwaFavicon" rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill="none" stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill='none' stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
   <link id="pwaAppleIcon" rel="apple-touch-icon"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill="none" stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill='none' stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
 
   <!-- Dynamic Manifest Placeholder (populated via Blob URL inline below) -->
   <link id="pwaManifest" rel="manifest" href="" />
@@ -128,9 +128,11 @@
   <!-- Inline PWA Manifest & Safe Service Worker Setup -->
   <script>
     (function setupPWA() {
+      // Inline SVG Icon string for the Web App Manifest
       const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="256" r="176" fill="none" stroke="#5eead4" stroke-opacity="0.2" stroke-width="12"/><circle cx="256" cy="256" r="126" fill="none" stroke="#5eead4" stroke-opacity="0.45" stroke-width="12"/><path d="M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0" fill="none" stroke="#5eead4" stroke-width="22" stroke-linecap="round"/><circle cx="256" cy="256" r="22" fill="#99f6e4"/></svg>`;
       const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
 
+      // 1. Create and attach Blob-based Web App Manifest
       try {
         const manifestObj = {
           name: 'Kwjet — Tinnitus Relief Studio',
@@ -161,6 +163,7 @@
         // Silently ignore on restricted origins
       }
 
+      // 2. Register inline Service Worker via Blob (gracefully skipped on file:// or unsupported origins)
       const isSecureOrigin =
         location.protocol === 'https:' ||
         location.hostname === 'localhost' ||
@@ -170,7 +173,7 @@
         window.addEventListener('load', () => {
           try {
             const swCode = `
-              const CACHE_NAME = 'kwjet-pwa-v2';
+              const CACHE_NAME = 'Kwjet-pwa-v1';
               self.addEventListener('install', (event) => {
                 self.skipWaiting();
               });
@@ -195,8 +198,12 @@
             `;
             const swBlob = new Blob([swCode], { type: 'application/javascript' });
             const swUrl = URL.createObjectURL(swBlob);
-            navigator.serviceWorker.register(swUrl).catch(() => {});
-          } catch (e) {}
+            navigator.serviceWorker.register(swUrl).catch(() => {
+              // Blob SW registration may be blocked by certain browser policies; ignore cleanly
+            });
+          } catch (e) {
+            // Gracefully fall back without throwing console errors
+          }
         });
       }
     })();
@@ -307,6 +314,7 @@
         </div>
 
         <div class="space-y-4">
+          <!-- White Noise -->
           <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <div>
@@ -318,6 +326,7 @@
             <input id="whiteVol" type="range" min="0" max="100" value="0" />
           </div>
 
+          <!-- Pink Noise -->
           <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <div>
@@ -329,6 +338,7 @@
             <input id="pinkVol" type="range" min="0" max="100" value="50" />
           </div>
 
+          <!-- Brown Noise -->
           <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <div>
@@ -340,6 +350,7 @@
             <input id="brownVol" type="range" min="0" max="100" value="35" />
           </div>
 
+          <!-- Gentle Rain / Ocean Waves -->
           <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
             <div class="flex items-center justify-between mb-2">
               <div>
@@ -362,6 +373,7 @@
           </p>
         </div>
 
+        <!-- Pitch Matcher Box -->
         <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-5 mb-5">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
             <div>
@@ -390,6 +402,7 @@
           </div>
         </div>
 
+        <!-- Notch Filter Toggle & Width -->
         <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-5">
           <div class="flex items-center justify-between gap-4 mb-4">
             <div>
@@ -417,6 +430,7 @@
 
       <!-- TAB 3: Sleep Timer & Saved Presets -->
       <section id="tab-timer" class="tab-panel hidden space-y-6">
+        <!-- Sleep Timer Card -->
         <div class="bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
           <div class="flex items-center justify-between mb-4">
             <div>
@@ -436,10 +450,12 @@
           </div>
         </div>
 
+        <!-- Presets Card -->
         <div class="bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
           <h2 class="text-lg font-semibold text-warmText mb-1">Saved Presets</h2>
           <p class="text-sm text-mutedText mb-4">Quickly load built-in mixes or save your own locally in this browser.</p>
 
+          <!-- Save Custom Preset Form -->
           <form id="savePresetForm" class="flex flex-col sm:flex-row gap-2.5 mb-5">
             <input id="presetNameInput" type="text" maxlength="28" placeholder="Name your current mix (e.g., Night Study)"
               class="flex-1 bg-slatebg/80 border border-slate-700 focus:border-teal-400 focus:outline-none rounded-xl px-4 py-3 text-sm text-warmText placeholder:text-slate-500" />
@@ -449,7 +465,10 @@
             </button>
           </form>
 
-          <div id="presetsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          <!-- Preset Grid -->
+          <div id="presetsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated via JS -->
+          </div>
         </div>
       </section>
     </main>
@@ -468,21 +487,75 @@
     (function () {
       'use strict';
 
+      // --- Built-in Presets ---
       const BUILT_IN_PRESETS = [
-        { id: 'builtin-night-brown', name: 'Nighttime Brown', builtIn: true, white: 0, pink: 20, brown: 85, wave: 15, notchEnabled: false, notchFreq: 4000, notchQ: 6 },
-        { id: 'builtin-steady-rain', name: 'Steady Rain', builtIn: true, white: 5, pink: 65, brown: 20, wave: 50, notchEnabled: false, notchFreq: 4000, notchQ: 6 },
-        { id: 'builtin-deep-masking', name: 'Deep Masking', builtIn: true, white: 35, pink: 60, brown: 45, wave: 20, notchEnabled: false, notchFreq: 4000, notchQ: 6 },
-        { id: 'builtin-gentle-ocean', name: 'Gentle Ocean', builtIn: true, white: 0, pink: 25, brown: 40, wave: 85, notchEnabled: false, notchFreq: 4000, notchQ: 6 }
+        {
+          id: 'builtin-night-brown',
+          name: 'Nighttime Brown',
+          builtIn: true,
+          white: 0,
+          pink: 20,
+          brown: 85,
+          wave: 15,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-steady-rain',
+          name: 'Steady Rain',
+          builtIn: true,
+          white: 5,
+          pink: 65,
+          brown: 20,
+          wave: 50,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-deep-masking',
+          name: 'Deep Masking',
+          builtIn: true,
+          white: 35,
+          pink: 60,
+          brown: 45,
+          wave: 20,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-gentle-ocean',
+          name: 'Gentle Ocean',
+          builtIn: true,
+          white: 0,
+          pink: 25,
+          brown: 40,
+          wave: 85,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        }
       ];
 
-      const STORAGE_KEY = 'kwjet_tinnitus_presets_v1';
-      const LEGACY_STORAGE_KEY = 'quietude_tinnitus_presets_v1';
+      const STORAGE_KEY = 'Kwjet_tinnitus_presets_v1';
 
+      // --- Application State ---
       const state = {
         isPlaying: false,
         masterVolume: 0.30,
-        channels: { white: 0.0, pink: 0.50, brown: 0.35, wave: 0.25 },
-        notch: { enabled: false, freq: 4000, q: 6.0 },
+        channels: {
+          white: 0.0,
+          pink: 0.50,
+          brown: 0.35,
+          wave: 0.25
+        },
+        notch: {
+          enabled: false,
+          freq: 4000,
+          q: 6.0
+        },
         testToneActive: false,
         timerMinutes: 0,
         timerEndTime: null,
@@ -490,6 +563,7 @@
         fadingOut: false
       };
 
+      // --- Web Audio API Nodes ---
       let audioCtx = null;
       let masterGain = null;
       let fadeGain = null;
@@ -500,6 +574,7 @@
       let testToneGain = null;
       let animFrameId = null;
 
+      // --- DOM Elements ---
       const el = {
         masterPlayBtn: document.getElementById('masterPlayBtn'),
         playIcon: document.getElementById('playIcon'),
@@ -509,6 +584,7 @@
         masterVolumeVal: document.getElementById('masterVolumeVal'),
         visualizerCanvas: document.getElementById('visualizerCanvas'),
         visualizerLabel: document.getElementById('visualizerLabel'),
+
         whiteVol: document.getElementById('whiteVol'),
         whiteVolVal: document.getElementById('whiteVolVal'),
         pinkVol: document.getElementById('pinkVol'),
@@ -518,6 +594,7 @@
         waveVol: document.getElementById('waveVol'),
         waveVolVal: document.getElementById('waveVolVal'),
         resetMixerBtn: document.getElementById('resetMixerBtn'),
+
         notchFreqSlider: document.getElementById('notchFreqSlider'),
         notchFreqDisplay: document.getElementById('notchFreqDisplay'),
         freqDownBtn: document.getElementById('freqDownBtn'),
@@ -529,17 +606,21 @@
         notchToggleKnob: document.getElementById('notchToggleKnob'),
         notchQSlider: document.getElementById('notchQSlider'),
         notchQVal: document.getElementById('notchQVal'),
+
         timerBadge: document.getElementById('timerBadge'),
         timerCountdown: document.getElementById('timerCountdown'),
         timerInlineStatus: document.getElementById('timerInlineStatus'),
         timerBtns: document.querySelectorAll('.timer-btn'),
+
         savePresetForm: document.getElementById('savePresetForm'),
         presetNameInput: document.getElementById('presetNameInput'),
         presetsList: document.getElementById('presetsList'),
+
         tabBtns: document.querySelectorAll('.tab-btn'),
         toast: document.getElementById('toast')
       };
 
+      // --- Utility: Toast Notification ---
       let toastTimeout = null;
       function showToast(msg) {
         el.toast.textContent = msg;
@@ -552,34 +633,42 @@
         }, 2600);
       }
 
+      // --- Web Audio Initialization ---
       function initAudio() {
         if (audioCtx) return;
 
         const AudioContextClass = window.AudioContext || window.webkitAudioContext;
         audioCtx = new AudioContextClass();
 
+        // Notch filter (all noise channels feed into this)
         notchFilter = audioCtx.createBiquadFilter();
         notchFilter.type = state.notch.enabled ? 'notch' : 'allpass';
         notchFilter.frequency.value = state.notch.freq;
         notchFilter.Q.value = state.notch.q;
 
+        // Fade gain (used by sleep timer fade-out)
         fadeGain = audioCtx.createGain();
         fadeGain.gain.value = 1.0;
 
+        // Master gain
         masterGain = audioCtx.createGain();
         masterGain.gain.value = 0.0;
 
+        // Analyser for visualizer
         analyser = audioCtx.createAnalyser();
         analyser.fftSize = 256;
         analyser.smoothingTimeConstant = 0.85;
 
+        // Connect chain: noise -> notchFilter -> fadeGain -> masterGain -> analyser -> destination
         notchFilter.connect(fadeGain);
         fadeGain.connect(masterGain);
         masterGain.connect(analyser);
         analyser.connect(audioCtx.destination);
 
+        // Create 4-second noise buffers (seamless looping)
         const bufferSize = audioCtx.sampleRate * 4;
 
+        // 1. White Noise
         const whiteBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const whiteData = whiteBuffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
@@ -587,6 +676,7 @@
         }
         createLoopingChannel('white', whiteBuffer, 0.35);
 
+        // 2. Pink Noise (Paul Kellet's refined filter)
         const pinkBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const pinkData = pinkBuffer.getChannelData(0);
         let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
@@ -603,6 +693,7 @@
         }
         createLoopingChannel('pink', pinkBuffer, 0.85);
 
+        // 3. Brown Noise (leaky integrator)
         const brownBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
         const brownData = brownBuffer.getChannelData(0);
         let lastOut = 0.0;
@@ -614,6 +705,7 @@
         }
         createLoopingChannel('brown', brownBuffer, 0.65);
 
+        // 4. Ocean Waves / Wind (Filtered Pink noise with slow LFO amplitude modulation)
         const waveSrc = audioCtx.createBufferSource();
         waveSrc.buffer = pinkBuffer;
         waveSrc.loop = true;
@@ -627,7 +719,7 @@
 
         const lfo = audioCtx.createOscillator();
         lfo.type = 'sine';
-        lfo.frequency.value = 0.11;
+        lfo.frequency.value = 0.11; // ~9 second wave cycle
 
         const lfoDepth = audioCtx.createGain();
         lfoDepth.gain.value = 0.42;
@@ -638,6 +730,7 @@
         lfo.connect(lfoDepth);
         lfoDepth.connect(waveLfoGain.gain);
 
+        // Subtle filter sweep with the wave
         const filterLfoDepth = audioCtx.createGain();
         filterLfoDepth.gain.value = 320;
         lfo.connect(filterLfoDepth);
@@ -668,6 +761,7 @@
         channelGains[name] = gainNode;
       }
 
+      // --- Play / Pause Master ---
       function togglePlay() {
         initAudio();
         if (audioCtx.state === 'suspended') {
@@ -705,6 +799,7 @@
         }
       }
 
+      // --- Update Channel Gain ---
       function setChannelVolume(name, percent) {
         const val = Math.max(0, Math.min(100, Number(percent))) / 100;
         state.channels[name] = val;
@@ -714,6 +809,7 @@
         }
       }
 
+      // --- Update Notch Filter ---
       function updateNotchFilter() {
         if (!notchFilter || !audioCtx) return;
         const now = audioCtx.currentTime;
@@ -746,6 +842,7 @@
         }
       }
 
+      // --- Pure Test Tone Oscillator ---
       function toggleTestTone() {
         initAudio();
         if (audioCtx.state === 'suspended') {
@@ -764,6 +861,7 @@
           testToneGain.connect(audioCtx.destination);
           testOsc.start();
 
+          // Gentle safe level for pure tone matching
           testToneGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
           state.testToneActive = true;
 
@@ -799,11 +897,13 @@
         el.testToneBtn.classList.remove('border-teal-500/60', 'bg-teal-500/10');
       }
 
+      // --- Sleep Timer Logic (with 15s smooth fade-out) ---
       function setSleepTimer(minutes) {
         clearInterval(state.timerIntervalId);
         state.timerMinutes = minutes;
         state.fadingOut = false;
 
+        // Highlight active button
         el.timerBtns.forEach(btn => {
           const btnMin = Number(btn.dataset.minutes);
           if (btnMin === minutes) {
@@ -852,6 +952,7 @@
           return;
         }
 
+        // Start 15-second smooth fade out
         if (remainingMs <= 15000 && !state.fadingOut && state.isPlaying && audioCtx && fadeGain) {
           state.fadingOut = true;
           const now = audioCtx.currentTime;
@@ -868,6 +969,7 @@
         el.timerInlineStatus.textContent = formatted;
       }
 
+      // --- Canvas Audio Visualizer ---
       function resizeCanvas() {
         const rect = el.visualizerCanvas.getBoundingClientRect();
         const dpr = window.devicePixelRatio || 1;
@@ -917,12 +1019,11 @@
         draw();
       }
 
+      // --- Presets (LocalStorage) ---
       function getCustomPresets() {
         try {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
-          if (!raw) return [];
-          const parsed = JSON.parse(raw);
-          return Array.isArray(parsed) ? parsed : [];
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
         } catch (e) {
           return [];
         }
@@ -1004,6 +1105,7 @@
         })[m]);
       }
 
+      // --- Event Listeners ---
       el.masterPlayBtn.addEventListener('click', togglePlay);
 
       el.masterVolume.addEventListener('input', e => {
