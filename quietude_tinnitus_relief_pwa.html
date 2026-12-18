@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quietude — Tinnitus Relief Studio</title>
+
+  <!-- PWA Meta Tags -->
+  <meta name="description" content="Offline-friendly sound masking, frequency matching, and notched therapy for tinnitus relief." />
+  <meta name="theme-color" content="#0b1120" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Quietude" />
+
+  <!-- Inline SVG App Icon (Data URI for Favicon & Apple Touch Icon) -->
+  <link id="pwaFavicon" rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill='none' stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
+  <link id="pwaAppleIcon" rel="apple-touch-icon"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%230f172a'/%3E%3Cstop offset='100%25' stop-color='%230b1120'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='256' r='176' fill='none' stroke='%235eead4' stroke-opacity='0.2' stroke-width='12'/%3E%3Ccircle cx='256' cy='256' r='126' fill='none' stroke='%235eead4' stroke-opacity='0.45' stroke-width='12'/%3E%3Cpath d='M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0' fill='none' stroke='%235eead4' stroke-width='22' stroke-linecap='round'/%3E%3Ccircle cx='256' cy='256' r='22' fill='%2399f6e4'/%3E%3C/svg%3E" />
+
+  <!-- Dynamic Manifest Placeholder (populated via Blob URL inline below) -->
+  <link id="pwaManifest" rel="manifest" href="" />
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slatebg: '#0b1120',
+            surface: '#131c31',
+            surfaceHover: '#1a2642',
+            tealAccent: '#5eead4',
+            sageAccent: '#99f6e4',
+            warmText: '#f1f5f9',
+            mutedText: '#94a3b8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom calm styling for range sliders and scrollbars */
+    body {
+      background-color: #0b1120;
+      color: #f1f5f9;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #1e293b;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 9999px;
+      background: #5eead4;
+      border: 3px solid #0b1120;
+      margin-top: -7px;
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.35);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #99f6e4;
+    }
+
+    input[type="range"]::-moz-range-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: #1e293b;
+    }
+
+    input[type="range"]::-moz-range-thumb {
+      height: 22px;
+      width: 22px;
+      border-radius: 9999px;
+      background: #5eead4;
+      border: 3px solid #0b1120;
+      box-shadow: 0 0 12px rgba(94, 234, 212, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    /* Subtle breathing glow for active play button */
+    @keyframes breathe {
+      0%, 100% { box-shadow: 0 0 24px rgba(94, 234, 212, 0.2); }
+      50% { box-shadow: 0 0 40px rgba(94, 234, 212, 0.45); }
+    }
+    .playing-glow {
+      animation: breathe 4s ease-in-out infinite;
+    }
+
+    /* Smooth tab fade */
+    .tab-panel {
+      animation: fadeIn 0.25s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom message toast */
+    #toast {
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+  </style>
+
+  <!-- Inline PWA Manifest & Safe Service Worker Setup -->
+  <script>
+    (function setupPWA() {
+      // Inline SVG Icon string for the Web App Manifest
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#0f172a"/><stop offset="100%" stop-color="#0b1120"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><circle cx="256" cy="256" r="176" fill="none" stroke="#5eead4" stroke-opacity="0.2" stroke-width="12"/><circle cx="256" cy="256" r="126" fill="none" stroke="#5eead4" stroke-opacity="0.45" stroke-width="12"/><path d="M136 256c30-56 60-56 90 0s60 56 90 0 42-32 60 0" fill="none" stroke="#5eead4" stroke-width="22" stroke-linecap="round"/><circle cx="256" cy="256" r="22" fill="#99f6e4"/></svg>`;
+      const iconDataUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      // 1. Create and attach Blob-based Web App Manifest
+      try {
+        const manifestObj = {
+          name: 'Quietude — Tinnitus Relief Studio',
+          short_name: 'Quietude',
+          description: 'Offline-friendly sound masking, frequency matching, and notched therapy for tinnitus relief.',
+          start_url: location.protocol === 'file:' ? './' : location.href.split('#')[0],
+          display: 'standalone',
+          orientation: 'portrait-primary',
+          background_color: '#0b1120',
+          theme_color: '#0b1120',
+          icons: [
+            {
+              src: iconDataUri,
+              sizes: '192x192 512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const manifestLink = document.getElementById('pwaManifest');
+        if (manifestLink) {
+          manifestLink.setAttribute('href', manifestUrl);
+        }
+      } catch (err) {
+        // Silently ignore on restricted origins
+      }
+
+      // 2. Register inline Service Worker via Blob (gracefully skipped on file:// or unsupported origins)
+      const isSecureOrigin =
+        location.protocol === 'https:' ||
+        location.hostname === 'localhost' ||
+        location.hostname === '127.0.0.1';
+
+      if ('serviceWorker' in navigator && isSecureOrigin) {
+        window.addEventListener('load', () => {
+          try {
+            const swCode = `
+              const CACHE_NAME = 'quietude-pwa-v1';
+              self.addEventListener('install', (event) => {
+                self.skipWaiting();
+              });
+              self.addEventListener('activate', (event) => {
+                event.waitUntil(self.clients.claim());
+              });
+              self.addEventListener('fetch', (event) => {
+                if (event.request.method !== 'GET') return;
+                event.respondWith(
+                  caches.match(event.request).then((cached) => {
+                    if (cached) return cached;
+                    return fetch(event.request).then((response) => {
+                      if (response && response.status === 200 && response.type === 'basic') {
+                        const copy = response.clone();
+                        caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+                      }
+                      return response;
+                    }).catch(() => cached);
+                  })
+                );
+              });
+            `;
+            const swBlob = new Blob([swCode], { type: 'application/javascript' });
+            const swUrl = URL.createObjectURL(swBlob);
+            navigator.serviceWorker.register(swUrl).catch(() => {
+              // Blob SW registration may be blocked by certain browser policies; ignore cleanly
+            });
+          } catch (e) {
+            // Gracefully fall back without throwing console errors
+          }
+        });
+      }
+    })();
+  </script>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-teal-500/30 selection:text-teal-200">
+
+  <!-- Toast Notification (replaces alert/confirm) -->
+  <div id="toast" class="fixed top-5 right-5 z-50 pointer-events-none opacity-0 translate-y-[-10px] bg-slate-800/95 border border-teal-500/40 text-teal-100 px-4 py-3 rounded-xl shadow-2xl text-sm font-medium backdrop-blur-md">
+    Notification
+  </div>
+
+  <!-- Main Container -->
+  <div class="w-full max-w-3xl mx-auto px-4 sm:px-6 py-6 sm:py-10 flex-grow">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between mb-6">
+      <div class="flex items-center gap-3">
+        <!-- Inline SVG Logo -->
+        <div class="w-10 h-10 rounded-xl bg-surface border border-slate-700/80 flex items-center justify-center shadow-lg">
+          <svg class="w-7 h-7" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="32" cy="32" r="26" stroke="#5eead4" stroke-opacity="0.25" stroke-width="2.5"/>
+            <circle cx="32" cy="32" r="18" stroke="#5eead4" stroke-opacity="0.5" stroke-width="2.5"/>
+            <path d="M14 32c5-9 10-9 15 0s10 9 15 0c2-3.5 4-4.5 6-2" stroke="#5eead4" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="32" cy="32" r="3.5" fill="#99f6e4"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-2xl sm:text-3xl font-semibold tracking-tight text-warmText leading-tight">
+            Quietude
+          </h1>
+          <p class="text-xs sm:text-sm text-mutedText">Offline sound masking &amp; notched therapy</p>
+        </div>
+      </div>
+
+      <!-- Status / Sleep Countdown Badge -->
+      <div id="timerBadge" class="hidden items-center gap-2 bg-surface border border-teal-500/30 px-3.5 py-2 rounded-full text-sm text-tealAccent font-medium">
+        <svg class="w-4 h-4 animate-pulse" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 7v5l3 2"></path>
+        </svg>
+        <span id="timerCountdown">00:00</span>
+      </div>
+    </header>
+
+    <!-- Hero Visualizer & Master Controls Card -->
+    <section class="bg-surface/90 border border-slate-800 rounded-3xl p-5 sm:p-6 mb-6 shadow-xl">
+      <!-- Real-time Canvas Visualizer -->
+      <div class="relative w-full h-28 sm:h-32 rounded-2xl bg-slatebg/90 border border-slate-800/80 overflow-hidden mb-5">
+        <canvas id="visualizerCanvas" class="w-full h-full block"></canvas>
+        <div id="visualizerLabel" class="absolute inset-0 flex items-center justify-center pointer-events-none text-xs uppercase tracking-widest text-slate-500 font-medium transition-opacity duration-500">
+          Paused — Tap Play to Begin
+        </div>
+      </div>
+
+      <!-- Master Play / Pause + Master Volume -->
+      <div class="flex flex-col sm:flex-row items-center gap-5">
+        <button id="masterPlayBtn" type="button"
+          class="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 rounded-2xl bg-tealAccent text-slatebg font-semibold text-lg transition-all duration-200 hover:bg-sageAccent active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-teal-400 focus:ring-offset-2 focus:ring-offset-surface">
+          <svg id="playIcon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+          <svg id="pauseIcon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+          </svg>
+          <span id="masterPlayText">Start Sound</span>
+        </button>
+
+        <div class="w-full flex-1 bg-slatebg/60 rounded-2xl px-4 py-3 border border-slate-800/80">
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="masterVolume" class="text-sm font-medium text-mutedText">Master Volume</label>
+            <span id="masterVolumeVal" class="text-sm font-semibold text-tealAccent tabular-nums">30%</span>
+          </div>
+          <input id="masterVolume" type="range" min="0" max="100" value="30" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigation Tabs -->
+    <nav class="flex gap-2 p-1.5 bg-surface border border-slate-800 rounded-2xl mb-6 overflow-x-auto" role="tablist">
+      <button type="button" data-tab="mixer" role="tab" aria-selected="true"
+        class="tab-btn flex-1 min-w-[100px] py-2.5 px-4 rounded-xl text-sm font-medium transition-all bg-slate-800 text-tealAccent shadow-sm">
+        Sound Mixer
+      </button>
+      <button type="button" data-tab="notch" role="tab" aria-selected="false"
+        class="tab-btn flex-1 min-w-[155px] py-2.5 px-4 rounded-xl text-sm font-medium transition-all text-mutedText hover:text-warmText">
+        Frequency Matcher &amp; Notch
+      </button>
+      <button type="button" data-tab="timer" role="tab" aria-selected="false"
+        class="tab-btn flex-1 min-w-[110px] py-2.5 px-4 rounded-xl text-sm font-medium transition-all text-mutedText hover:text-warmText">
+        Timer &amp; Presets
+      </button>
+    </nav>
+
+    <!-- Main Panels -->
+    <main>
+      <!-- TAB 1: Sound Masking Generator -->
+      <section id="tab-mixer" class="tab-panel bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="flex items-center justify-between mb-5">
+          <div>
+            <h2 class="text-lg font-semibold text-warmText">Sound Masking Channels</h2>
+            <p class="text-sm text-mutedText">Blend noise colors to gently mask ringing without harshness.</p>
+          </div>
+          <button id="resetMixerBtn" type="button"
+            class="text-xs font-medium text-mutedText hover:text-tealAccent px-3 py-1.5 rounded-lg border border-slate-700 hover:border-teal-500/40 transition-colors">
+            Reset
+          </button>
+        </div>
+
+        <div class="space-y-4">
+          <!-- White Noise -->
+          <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <label for="whiteVol" class="text-base font-medium text-warmText">White Noise</label>
+                <p class="text-xs text-mutedText">Even spectrum across all frequencies</p>
+              </div>
+              <span id="whiteVolVal" class="text-sm font-semibold text-tealAccent tabular-nums w-12 text-right">0%</span>
+            </div>
+            <input id="whiteVol" type="range" min="0" max="100" value="0" />
+          </div>
+
+          <!-- Pink Noise -->
+          <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <label for="pinkVol" class="text-base font-medium text-warmText">Pink Noise</label>
+                <p class="text-xs text-mutedText">Deeper &amp; balanced, like steady rainfall</p>
+              </div>
+              <span id="pinkVolVal" class="text-sm font-semibold text-tealAccent tabular-nums w-12 text-right">50%</span>
+            </div>
+            <input id="pinkVol" type="range" min="0" max="100" value="50" />
+          </div>
+
+          <!-- Brown Noise -->
+          <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <label for="brownVol" class="text-base font-medium text-warmText">Brown Noise</label>
+                <p class="text-xs text-mutedText">Warm, low rumble like a distant waterfall</p>
+              </div>
+              <span id="brownVolVal" class="text-sm font-semibold text-tealAccent tabular-nums w-12 text-right">35%</span>
+            </div>
+            <input id="brownVol" type="range" min="0" max="100" value="35" />
+          </div>
+
+          <!-- Gentle Rain / Ocean Waves -->
+          <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-4">
+            <div class="flex items-center justify-between mb-2">
+              <div>
+                <label for="waveVol" class="text-base font-medium text-warmText">Ocean Waves / Wind</label>
+                <p class="text-xs text-mutedText">Filtered noise with a slow, organic LFO swell</p>
+              </div>
+              <span id="waveVolVal" class="text-sm font-semibold text-tealAccent tabular-nums w-12 text-right">25%</span>
+            </div>
+            <input id="waveVol" type="range" min="0" max="100" value="25" />
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: Frequency Matcher & Notch Filter -->
+      <section id="tab-notch" class="tab-panel hidden bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+        <div class="mb-5">
+          <h2 class="text-lg font-semibold text-warmText">Frequency Matcher &amp; Notch Therapy</h2>
+          <p class="text-sm text-mutedText mt-0.5">
+            Find the pitch of your tinnitus with the pure tone generator, then enable the Notch Filter to carve that exact frequency band out of your masking noise.
+          </p>
+        </div>
+
+        <!-- Pitch Matcher Box -->
+        <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-5 mb-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <span class="text-xs uppercase tracking-wider text-mutedText font-medium">Target Frequency</span>
+              <div class="text-3xl font-semibold text-tealAccent tabular-nums mt-0.5">
+                <span id="notchFreqDisplay">4,000</span> <span class="text-base font-normal text-mutedText">Hz</span>
+              </div>
+            </div>
+
+            <button id="testToneBtn" type="button"
+              class="flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-warmText text-sm font-medium transition-all active:scale-95">
+              <span id="toneDot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
+              <span id="testToneText">Play Test Tone</span>
+            </button>
+          </div>
+
+          <input id="notchFreqSlider" type="range" min="1000" max="12000" step="10" value="4000" class="mb-3" />
+
+          <div class="flex items-center justify-between text-xs text-mutedText">
+            <span>1,000 Hz</span>
+            <div class="flex gap-2">
+              <button type="button" id="freqDownBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-warmText border border-slate-700">−10 Hz</button>
+              <button type="button" id="freqUpBtn" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-warmText border border-slate-700">+10 Hz</button>
+            </div>
+            <span>12,000 Hz</span>
+          </div>
+        </div>
+
+        <!-- Notch Filter Toggle & Width -->
+        <div class="bg-slatebg/60 border border-slate-800/80 rounded-2xl p-5">
+          <div class="flex items-center justify-between gap-4 mb-4">
+            <div>
+              <h3 class="text-base font-medium text-warmText">Notch Filter (Band-Stop)</h3>
+              <p class="text-xs text-mutedText mt-0.5">Removes the selected frequency from all noise channels</p>
+            </div>
+            <button id="notchToggleBtn" type="button" role="switch" aria-checked="false"
+              class="relative inline-flex h-8 w-14 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent bg-slate-700 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-teal-400">
+              <span id="notchToggleKnob"
+                class="pointer-events-none inline-block h-7 w-7 transform rounded-full bg-white shadow transition duration-200 translate-x-0"></span>
+            </button>
+          </div>
+
+          <div class="flex items-center justify-between mb-1.5">
+            <label for="notchQSlider" class="text-sm font-medium text-mutedText">Notch Sharpness (Q Factor)</label>
+            <span id="notchQVal" class="text-sm font-semibold text-tealAccent tabular-nums">6.0 (Balanced)</span>
+          </div>
+          <input id="notchQSlider" type="range" min="1" max="20" step="0.5" value="6" />
+          <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+            <span>Wide Notch</span>
+            <span>Narrow / Precise</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: Sleep Timer & Saved Presets -->
+      <section id="tab-timer" class="tab-panel hidden space-y-6">
+        <!-- Sleep Timer Card -->
+        <div class="bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <div class="flex items-center justify-between mb-4">
+            <div>
+              <h2 class="text-lg font-semibold text-warmText">Sleep Timer</h2>
+              <p class="text-sm text-mutedText">Includes a gentle 15-second fade-out before pausing.</p>
+            </div>
+            <span id="timerInlineStatus" class="text-sm font-semibold text-tealAccent tabular-nums">Off</span>
+          </div>
+
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5">
+            <button type="button" data-minutes="0" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slate-800 text-tealAccent border border-teal-500/40 transition-all">Off</button>
+            <button type="button" data-minutes="15" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all">15m</button>
+            <button type="button" data-minutes="30" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all">30m</button>
+            <button type="button" data-minutes="45" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all">45m</button>
+            <button type="button" data-minutes="60" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all">60m</button>
+            <button type="button" data-minutes="90" class="timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all">90m</button>
+          </div>
+        </div>
+
+        <!-- Presets Card -->
+        <div class="bg-surface border border-slate-800 rounded-3xl p-5 sm:p-6 shadow-xl">
+          <h2 class="text-lg font-semibold text-warmText mb-1">Saved Presets</h2>
+          <p class="text-sm text-mutedText mb-4">Quickly load built-in mixes or save your own locally in this browser.</p>
+
+          <!-- Save Custom Preset Form -->
+          <form id="savePresetForm" class="flex flex-col sm:flex-row gap-2.5 mb-5">
+            <input id="presetNameInput" type="text" maxlength="28" placeholder="Name your current mix (e.g., Night Study)"
+              class="flex-1 bg-slatebg/80 border border-slate-700 focus:border-teal-400 focus:outline-none rounded-xl px-4 py-3 text-sm text-warmText placeholder:text-slate-500" />
+            <button type="submit"
+              class="px-5 py-3 rounded-xl bg-tealAccent/15 hover:bg-tealAccent/25 text-tealAccent border border-teal-500/40 text-sm font-semibold transition-all whitespace-nowrap">
+              + Save Mix
+            </button>
+          </form>
+
+          <!-- Preset Grid -->
+          <div id="presetsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Safety Footer -->
+  <footer class="w-full max-w-3xl mx-auto px-4 sm:px-6 pb-8 pt-2 text-center">
+    <p class="text-xs text-slate-500 leading-relaxed">
+      Keep volume at a gentle, comfortable level — just below or matching your tinnitus rather than overpowering it.
+      This app works 100% offline in your browser and is intended for comfort and relaxation, not as a medical device.
+    </p>
+  </footer>
+
+  <!-- Application Logic (Web Audio API, Canvas Visualizer, LocalStorage) -->
+  <script>
+    (function () {
+      'use strict';
+
+      // --- Built-in Presets ---
+      const BUILT_IN_PRESETS = [
+        {
+          id: 'builtin-night-brown',
+          name: 'Nighttime Brown',
+          builtIn: true,
+          white: 0,
+          pink: 20,
+          brown: 85,
+          wave: 15,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-steady-rain',
+          name: 'Steady Rain',
+          builtIn: true,
+          white: 5,
+          pink: 65,
+          brown: 20,
+          wave: 50,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-deep-masking',
+          name: 'Deep Masking',
+          builtIn: true,
+          white: 35,
+          pink: 60,
+          brown: 45,
+          wave: 20,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        },
+        {
+          id: 'builtin-gentle-ocean',
+          name: 'Gentle Ocean',
+          builtIn: true,
+          white: 0,
+          pink: 25,
+          brown: 40,
+          wave: 85,
+          notchEnabled: false,
+          notchFreq: 4000,
+          notchQ: 6
+        }
+      ];
+
+      const STORAGE_KEY = 'quietude_tinnitus_presets_v1';
+
+      // --- Application State ---
+      const state = {
+        isPlaying: false,
+        masterVolume: 0.30,
+        channels: {
+          white: 0.0,
+          pink: 0.50,
+          brown: 0.35,
+          wave: 0.25
+        },
+        notch: {
+          enabled: false,
+          freq: 4000,
+          q: 6.0
+        },
+        testToneActive: false,
+        timerMinutes: 0,
+        timerEndTime: null,
+        timerIntervalId: null,
+        fadingOut: false
+      };
+
+      // --- Web Audio API Nodes ---
+      let audioCtx = null;
+      let masterGain = null;
+      let fadeGain = null;
+      let notchFilter = null;
+      let analyser = null;
+      let channelGains = { white: null, pink: null, brown: null, wave: null };
+      let testOsc = null;
+      let testToneGain = null;
+      let animFrameId = null;
+
+      // --- DOM Elements ---
+      const el = {
+        masterPlayBtn: document.getElementById('masterPlayBtn'),
+        playIcon: document.getElementById('playIcon'),
+        pauseIcon: document.getElementById('pauseIcon'),
+        masterPlayText: document.getElementById('masterPlayText'),
+        masterVolume: document.getElementById('masterVolume'),
+        masterVolumeVal: document.getElementById('masterVolumeVal'),
+        visualizerCanvas: document.getElementById('visualizerCanvas'),
+        visualizerLabel: document.getElementById('visualizerLabel'),
+
+        whiteVol: document.getElementById('whiteVol'),
+        whiteVolVal: document.getElementById('whiteVolVal'),
+        pinkVol: document.getElementById('pinkVol'),
+        pinkVolVal: document.getElementById('pinkVolVal'),
+        brownVol: document.getElementById('brownVol'),
+        brownVolVal: document.getElementById('brownVolVal'),
+        waveVol: document.getElementById('waveVol'),
+        waveVolVal: document.getElementById('waveVolVal'),
+        resetMixerBtn: document.getElementById('resetMixerBtn'),
+
+        notchFreqSlider: document.getElementById('notchFreqSlider'),
+        notchFreqDisplay: document.getElementById('notchFreqDisplay'),
+        freqDownBtn: document.getElementById('freqDownBtn'),
+        freqUpBtn: document.getElementById('freqUpBtn'),
+        testToneBtn: document.getElementById('testToneBtn'),
+        testToneText: document.getElementById('testToneText'),
+        toneDot: document.getElementById('toneDot'),
+        notchToggleBtn: document.getElementById('notchToggleBtn'),
+        notchToggleKnob: document.getElementById('notchToggleKnob'),
+        notchQSlider: document.getElementById('notchQSlider'),
+        notchQVal: document.getElementById('notchQVal'),
+
+        timerBadge: document.getElementById('timerBadge'),
+        timerCountdown: document.getElementById('timerCountdown'),
+        timerInlineStatus: document.getElementById('timerInlineStatus'),
+        timerBtns: document.querySelectorAll('.timer-btn'),
+
+        savePresetForm: document.getElementById('savePresetForm'),
+        presetNameInput: document.getElementById('presetNameInput'),
+        presetsList: document.getElementById('presetsList'),
+
+        tabBtns: document.querySelectorAll('.tab-btn'),
+        toast: document.getElementById('toast')
+      };
+
+      // --- Utility: Toast Notification ---
+      let toastTimeout = null;
+      function showToast(msg) {
+        el.toast.textContent = msg;
+        el.toast.classList.remove('opacity-0', 'translate-y-[-10px]');
+        el.toast.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          el.toast.classList.add('opacity-0', 'translate-y-[-10px]');
+          el.toast.classList.remove('opacity-100', 'translate-y-0');
+        }, 2600);
+      }
+
+      // --- Web Audio Initialization ---
+      function initAudio() {
+        if (audioCtx) return;
+
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+
+        // Notch filter (all noise channels feed into this)
+        notchFilter = audioCtx.createBiquadFilter();
+        notchFilter.type = state.notch.enabled ? 'notch' : 'allpass';
+        notchFilter.frequency.value = state.notch.freq;
+        notchFilter.Q.value = state.notch.q;
+
+        // Fade gain (used by sleep timer fade-out)
+        fadeGain = audioCtx.createGain();
+        fadeGain.gain.value = 1.0;
+
+        // Master gain
+        masterGain = audioCtx.createGain();
+        masterGain.gain.value = 0.0;
+
+        // Analyser for visualizer
+        analyser = audioCtx.createAnalyser();
+        analyser.fftSize = 256;
+        analyser.smoothingTimeConstant = 0.85;
+
+        // Connect chain: noise -> notchFilter -> fadeGain -> masterGain -> analyser -> destination
+        notchFilter.connect(fadeGain);
+        fadeGain.connect(masterGain);
+        masterGain.connect(analyser);
+        analyser.connect(audioCtx.destination);
+
+        // Create 4-second noise buffers (seamless looping)
+        const bufferSize = audioCtx.sampleRate * 4;
+
+        // 1. White Noise
+        const whiteBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const whiteData = whiteBuffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) {
+          whiteData[i] = Math.random() * 2 - 1;
+        }
+        createLoopingChannel('white', whiteBuffer, 0.35);
+
+        // 2. Pink Noise (Paul Kellet's refined filter)
+        const pinkBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const pinkData = pinkBuffer.getChannelData(0);
+        let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          b0 = 0.99886 * b0 + white * 0.0555179;
+          b1 = 0.99332 * b1 + white * 0.0750759;
+          b2 = 0.96900 * b2 + white * 0.1538520;
+          b3 = 0.86650 * b3 + white * 0.3104856;
+          b4 = 0.55000 * b4 + white * 0.5329522;
+          b5 = -0.7616 * b5 - white * 0.0168980;
+          pinkData[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.08;
+          b6 = white * 0.115926;
+        }
+        createLoopingChannel('pink', pinkBuffer, 0.85);
+
+        // 3. Brown Noise (leaky integrator)
+        const brownBuffer = audioCtx.createBuffer(1, bufferSize, audioCtx.sampleRate);
+        const brownData = brownBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          brownData[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = brownData[i];
+          brownData[i] *= 3.0;
+        }
+        createLoopingChannel('brown', brownBuffer, 0.65);
+
+        // 4. Ocean Waves / Wind (Filtered Pink noise with slow LFO amplitude modulation)
+        const waveSrc = audioCtx.createBufferSource();
+        waveSrc.buffer = pinkBuffer;
+        waveSrc.loop = true;
+
+        const waveFilter = audioCtx.createBiquadFilter();
+        waveFilter.type = 'lowpass';
+        waveFilter.frequency.value = 650;
+
+        const waveLfoGain = audioCtx.createGain();
+        waveLfoGain.gain.value = 0.55;
+
+        const lfo = audioCtx.createOscillator();
+        lfo.type = 'sine';
+        lfo.frequency.value = 0.11; // ~9 second wave cycle
+
+        const lfoDepth = audioCtx.createGain();
+        lfoDepth.gain.value = 0.42;
+
+        const waveUserGain = audioCtx.createGain();
+        waveUserGain.gain.value = state.channels.wave * 1.1;
+
+        lfo.connect(lfoDepth);
+        lfoDepth.connect(waveLfoGain.gain);
+
+        // Subtle filter sweep with the wave
+        const filterLfoDepth = audioCtx.createGain();
+        filterLfoDepth.gain.value = 320;
+        lfo.connect(filterLfoDepth);
+        filterLfoDepth.connect(waveFilter.frequency);
+
+        waveSrc.connect(waveFilter);
+        waveFilter.connect(waveLfoGain);
+        waveLfoGain.connect(waveUserGain);
+        waveUserGain.connect(notchFilter);
+
+        waveSrc.start();
+        lfo.start();
+        channelGains.wave = waveUserGain;
+      }
+
+      function createLoopingChannel(name, buffer, scaleFactor) {
+        const src = audioCtx.createBufferSource();
+        src.buffer = buffer;
+        src.loop = true;
+
+        const gainNode = audioCtx.createGain();
+        gainNode.gain.value = state.channels[name] * scaleFactor;
+        gainNode._scaleFactor = scaleFactor;
+
+        src.connect(gainNode);
+        gainNode.connect(notchFilter);
+        src.start();
+        channelGains[name] = gainNode;
+      }
+
+      // --- Play / Pause Master ---
+      function togglePlay() {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        state.isPlaying = !state.isPlaying;
+        const now = audioCtx.currentTime;
+
+        if (state.isPlaying) {
+          fadeGain.gain.cancelScheduledValues(now);
+          fadeGain.gain.setValueAtTime(1.0, now);
+          state.fadingOut = false;
+
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(state.masterVolume, now + 0.45);
+
+          el.playIcon.classList.add('hidden');
+          el.pauseIcon.classList.remove('hidden');
+          el.masterPlayText.textContent = 'Pause Sound';
+          el.masterPlayBtn.classList.add('playing-glow');
+          el.visualizerLabel.classList.add('opacity-0');
+          startVisualizer();
+        } else {
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setValueAtTime(masterGain.gain.value, now);
+          masterGain.gain.linearRampToValueAtTime(0.0, now + 0.35);
+
+          el.playIcon.classList.remove('hidden');
+          el.pauseIcon.classList.add('hidden');
+          el.masterPlayText.textContent = 'Start Sound';
+          el.masterPlayBtn.classList.remove('playing-glow');
+          el.visualizerLabel.classList.remove('opacity-0');
+        }
+      }
+
+      // --- Update Channel Gain ---
+      function setChannelVolume(name, percent) {
+        const val = Math.max(0, Math.min(100, Number(percent))) / 100;
+        state.channels[name] = val;
+        if (channelGains[name] && audioCtx) {
+          const factor = name === 'wave' ? 1.1 : (channelGains[name]._scaleFactor || 1);
+          channelGains[name].gain.setTargetAtTime(val * factor, audioCtx.currentTime, 0.05);
+        }
+      }
+
+      // --- Update Notch Filter ---
+      function updateNotchFilter() {
+        if (!notchFilter || !audioCtx) return;
+        const now = audioCtx.currentTime;
+        notchFilter.type = state.notch.enabled ? 'notch' : 'allpass';
+        notchFilter.frequency.setTargetAtTime(state.notch.freq, now, 0.03);
+        notchFilter.Q.setTargetAtTime(state.notch.q, now, 0.03);
+      }
+
+      function updateNotchUI() {
+        el.notchFreqSlider.value = state.notch.freq;
+        el.notchFreqDisplay.textContent = state.notch.freq.toLocaleString();
+        el.notchQSlider.value = state.notch.q;
+
+        let qDesc = 'Balanced';
+        if (state.notch.q < 3) qDesc = 'Wide';
+        else if (state.notch.q > 12) qDesc = 'Narrow';
+        el.notchQVal.textContent = `${state.notch.q.toFixed(1)} (${qDesc})`;
+
+        el.notchToggleBtn.setAttribute('aria-checked', String(state.notch.enabled));
+        if (state.notch.enabled) {
+          el.notchToggleBtn.classList.remove('bg-slate-700');
+          el.notchToggleBtn.classList.add('bg-tealAccent');
+          el.notchToggleKnob.classList.remove('translate-x-0');
+          el.notchToggleKnob.classList.add('translate-x-6');
+        } else {
+          el.notchToggleBtn.classList.add('bg-slate-700');
+          el.notchToggleBtn.classList.remove('bg-tealAccent');
+          el.notchToggleKnob.classList.add('translate-x-0');
+          el.notchToggleKnob.classList.remove('translate-x-6');
+        }
+      }
+
+      // --- Pure Test Tone Oscillator ---
+      function toggleTestTone() {
+        initAudio();
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        if (!state.testToneActive) {
+          testOsc = audioCtx.createOscillator();
+          testOsc.type = 'sine';
+          testOsc.frequency.value = state.notch.freq;
+
+          testToneGain = audioCtx.createGain();
+          testToneGain.gain.value = 0.0;
+
+          testOsc.connect(testToneGain);
+          testToneGain.connect(audioCtx.destination);
+          testOsc.start();
+
+          // Gentle safe level for pure tone matching
+          testToneGain.gain.linearRampToValueAtTime(0.08, audioCtx.currentTime + 0.08);
+          state.testToneActive = true;
+
+          el.testToneText.textContent = 'Stop Test Tone';
+          el.toneDot.classList.remove('bg-slate-500');
+          el.toneDot.classList.add('bg-tealAccent', 'animate-pulse');
+          el.testToneBtn.classList.add('border-teal-500/60', 'bg-teal-500/10');
+        } else {
+          stopTestTone();
+        }
+      }
+
+      function stopTestTone() {
+        if (!state.testToneActive) return;
+        const now = audioCtx.currentTime;
+        if (testToneGain) {
+          testToneGain.gain.cancelScheduledValues(now);
+          testToneGain.gain.setValueAtTime(testToneGain.gain.value, now);
+          testToneGain.gain.linearRampToValueAtTime(0.0, now + 0.06);
+        }
+        const oscToStop = testOsc;
+        setTimeout(() => {
+          if (oscToStop) {
+            try { oscToStop.stop(); oscToStop.disconnect(); } catch (e) {}
+          }
+        }, 80);
+
+        testOsc = null;
+        state.testToneActive = false;
+        el.testToneText.textContent = 'Play Test Tone';
+        el.toneDot.classList.add('bg-slate-500');
+        el.toneDot.classList.remove('bg-tealAccent', 'animate-pulse');
+        el.testToneBtn.classList.remove('border-teal-500/60', 'bg-teal-500/10');
+      }
+
+      // --- Sleep Timer Logic (with 15s smooth fade-out) ---
+      function setSleepTimer(minutes) {
+        clearInterval(state.timerIntervalId);
+        state.timerMinutes = minutes;
+        state.fadingOut = false;
+
+        // Highlight active button
+        el.timerBtns.forEach(btn => {
+          const btnMin = Number(btn.dataset.minutes);
+          if (btnMin === minutes) {
+            btn.className = 'timer-btn py-3 rounded-xl text-sm font-medium bg-slate-800 text-tealAccent border border-teal-500/40 transition-all';
+          } else {
+            btn.className = 'timer-btn py-3 rounded-xl text-sm font-medium bg-slatebg/70 text-mutedText border border-slate-800 hover:border-slate-600 transition-all';
+          }
+        });
+
+        if (audioCtx && fadeGain) {
+          fadeGain.gain.cancelScheduledValues(audioCtx.currentTime);
+          fadeGain.gain.setValueAtTime(1.0, audioCtx.currentTime);
+        }
+
+        if (minutes === 0) {
+          state.timerEndTime = null;
+          el.timerBadge.classList.add('hidden');
+          el.timerBadge.classList.remove('flex');
+          el.timerInlineStatus.textContent = 'Off';
+          return;
+        }
+
+        state.timerEndTime = Date.now() + minutes * 60 * 1000;
+        el.timerBadge.classList.remove('hidden');
+        el.timerBadge.classList.add('flex');
+        showToast(`Sleep timer set for ${minutes} minutes`);
+
+        updateTimerTick();
+        state.timerIntervalId = setInterval(updateTimerTick, 500);
+      }
+
+      function updateTimerTick() {
+        if (!state.timerEndTime) return;
+        const remainingMs = state.timerEndTime - Date.now();
+
+        if (remainingMs <= 0) {
+          clearInterval(state.timerIntervalId);
+          state.timerEndTime = null;
+          state.timerMinutes = 0;
+          el.timerBadge.classList.add('hidden');
+          el.timerBadge.classList.remove('flex');
+          el.timerInlineStatus.textContent = 'Finished';
+          if (state.isPlaying) {
+            togglePlay();
+          }
+          return;
+        }
+
+        // Start 15-second smooth fade out
+        if (remainingMs <= 15000 && !state.fadingOut && state.isPlaying && audioCtx && fadeGain) {
+          state.fadingOut = true;
+          const now = audioCtx.currentTime;
+          fadeGain.gain.cancelScheduledValues(now);
+          fadeGain.gain.setValueAtTime(fadeGain.gain.value, now);
+          fadeGain.gain.linearRampToValueAtTime(0.0, now + remainingMs / 1000);
+        }
+
+        const totalSec = Math.ceil(remainingMs / 1000);
+        const mins = Math.floor(totalSec / 60);
+        const secs = totalSec % 60;
+        const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+        el.timerCountdown.textContent = formatted;
+        el.timerInlineStatus.textContent = formatted;
+      }
+
+      // --- Canvas Audio Visualizer ---
+      function resizeCanvas() {
+        const rect = el.visualizerCanvas.getBoundingClientRect();
+        const dpr = window.devicePixelRatio || 1;
+        el.visualizerCanvas.width = rect.width * dpr;
+        el.visualizerCanvas.height = rect.height * dpr;
+      }
+
+      function startVisualizer() {
+        if (animFrameId) return;
+        const ctx = el.visualizerCanvas.getContext('2d');
+
+        function draw() {
+          animFrameId = requestAnimationFrame(draw);
+          const dpr = window.devicePixelRatio || 1;
+          const w = el.visualizerCanvas.width;
+          const h = el.visualizerCanvas.height;
+
+          ctx.clearRect(0, 0, w, h);
+
+          if (!analyser || !state.isPlaying) {
+            return;
+          }
+
+          const bufferLength = analyser.frequencyBinCount;
+          const dataArray = new Uint8Array(bufferLength);
+          analyser.getByteFrequencyData(dataArray);
+
+          const barCount = 48;
+          const step = Math.floor(bufferLength / barCount);
+          const barWidth = (w / barCount) * 0.58;
+          const gap = (w / barCount) * 0.42;
+
+          for (let i = 0; i < barCount; i++) {
+            const val = dataArray[i * step] || 0;
+            const norm = val / 255;
+            const barHeight = Math.max(4 * dpr, norm * h * 0.78);
+            const x = i * (barWidth + gap) + gap / 2;
+            const y = (h - barHeight) / 2;
+
+            ctx.fillStyle = `rgba(94, 234, 212, ${0.18 + norm * 0.55})`;
+            ctx.beginPath();
+            ctx.roundRect(x, y, barWidth, barHeight, 4 * dpr);
+            ctx.fill();
+          }
+        }
+
+        draw();
+      }
+
+      // --- Presets (LocalStorage) ---
+      function getCustomPresets() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return raw ? JSON.parse(raw) : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveCustomPresets(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (e) {
+          showToast('Unable to save preset to browser storage.');
+        }
+      }
+
+      function renderPresets() {
+        const custom = getCustomPresets();
+        const all = [...BUILT_IN_PRESETS, ...custom];
+        el.presetsList.innerHTML = '';
+
+        all.forEach(preset => {
+          const card = document.createElement('div');
+          card.className = 'flex items-center justify-between gap-3 bg-slatebg/60 border border-slate-800/80 hover:border-teal-500/40 rounded-2xl p-3.5 transition-colors';
+
+          const info = document.createElement('button');
+          info.type = 'button';
+          info.className = 'flex-1 text-left focus:outline-none';
+          const badge = preset.builtIn ? 'Built-in' : 'Custom';
+          const notchLabel = preset.notchEnabled ? ` • Notch ${preset.notchFreq}Hz` : '';
+          info.innerHTML = `
+            <div class="text-sm font-semibold text-warmText">${escapeHtml(preset.name)}</div>
+            <div class="text-xs text-mutedText mt-0.5">${badge}${notchLabel}</div>
+          `;
+          info.addEventListener('click', () => loadPreset(preset));
+
+          card.appendChild(info);
+
+          if (!preset.builtIn) {
+            const delBtn = document.createElement('button');
+            delBtn.type = 'button';
+            delBtn.setAttribute('aria-label', `Delete ${preset.name}`);
+            delBtn.className = 'p-2 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-slate-800 transition-colors';
+            delBtn.innerHTML = `
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+              </svg>
+            `;
+            delBtn.addEventListener('click', () => {
+              const updated = getCustomPresets().filter(p => p.id !== preset.id);
+              saveCustomPresets(updated);
+              renderPresets();
+              showToast(`Deleted "${preset.name}"`);
+            });
+            card.appendChild(delBtn);
+          }
+
+          el.presetsList.appendChild(card);
+        });
+      }
+
+      function loadPreset(preset) {
+        ['white', 'pink', 'brown', 'wave'].forEach(name => {
+          const v = preset[name] ?? 0;
+          el[`${name}Vol`].value = v;
+          el[`${name}VolVal`].textContent = `${v}%`;
+          setChannelVolume(name, v);
+        });
+
+        state.notch.enabled = Boolean(preset.notchEnabled);
+        state.notch.freq = Number(preset.notchFreq) || 4000;
+        state.notch.q = Number(preset.notchQ) || 6.0;
+        updateNotchUI();
+        updateNotchFilter();
+
+        showToast(`Loaded "${preset.name}"`);
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, m => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        })[m]);
+      }
+
+      // --- Event Listeners ---
+      el.masterPlayBtn.addEventListener('click', togglePlay);
+
+      el.masterVolume.addEventListener('input', e => {
+        const val = Number(e.target.value);
+        state.masterVolume = val / 100;
+        el.masterVolumeVal.textContent = `${val}%`;
+        if (masterGain && state.isPlaying && audioCtx) {
+          masterGain.gain.setTargetAtTime(state.masterVolume, audioCtx.currentTime, 0.04);
+        }
+      });
+
+      ['white', 'pink', 'brown', 'wave'].forEach(name => {
+        el[`${name}Vol`].addEventListener('input', e => {
+          const val = Number(e.target.value);
+          el[`${name}VolVal`].textContent = `${val}%`;
+          setChannelVolume(name, val);
+        });
+      });
+
+      el.resetMixerBtn.addEventListener('click', () => {
+        ['white', 'pink', 'brown', 'wave'].forEach(name => {
+          el[`${name}Vol`].value = 0;
+          el[`${name}VolVal`].textContent = '0%';
+          setChannelVolume(name, 0);
+        });
+        showToast('All channels reset to 0%');
+      });
+
+      function setNotchFreq(freq) {
+        const clamped = Math.max(1000, Math.min(12000, Math.round(freq)));
+        state.notch.freq = clamped;
+        updateNotchUI();
+        updateNotchFilter();
+        if (testOsc && audioCtx) {
+          testOsc.frequency.setTargetAtTime(clamped, audioCtx.currentTime, 0.02);
+        }
+      }
+
+      el.notchFreqSlider.addEventListener('input', e => setNotchFreq(Number(e.target.value)));
+      el.freqDownBtn.addEventListener('click', () => setNotchFreq(state.notch.freq - 10));
+      el.freqUpBtn.addEventListener('click', () => setNotchFreq(state.notch.freq + 10));
+      el.testToneBtn.addEventListener('click', toggleTestTone);
+
+      el.notchToggleBtn.addEventListener('click', () => {
+        state.notch.enabled = !state.notch.enabled;
+        updateNotchUI();
+        updateNotchFilter();
+        showToast(state.notch.enabled ? `Notch filter enabled at ${state.notch.freq.toLocaleString()} Hz` : 'Notch filter disabled');
+      });
+
+      el.notchQSlider.addEventListener('input', e => {
+        state.notch.q = Number(e.target.value);
+        updateNotchUI();
+        updateNotchFilter();
+      });
+
+      el.timerBtns.forEach(btn => {
+        btn.addEventListener('click', () => setSleepTimer(Number(btn.dataset.minutes)));
+      });
+
+      el.savePresetForm.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = el.presetNameInput.value.trim();
+        if (!name) {
+          showToast('Please enter a name for your mix.');
+          return;
+        }
+        const custom = getCustomPresets();
+        custom.push({
+          id: 'custom-' + Date.now(),
+          name,
+          builtIn: false,
+          white: Number(el.whiteVol.value),
+          pink: Number(el.pinkVol.value),
+          brown: Number(el.brownVol.value),
+          wave: Number(el.waveVol.value),
+          notchEnabled: state.notch.enabled,
+          notchFreq: state.notch.freq,
+          notchQ: state.notch.q
+        });
+        saveCustomPresets(custom);
+        el.presetNameInput.value = '';
+        renderPresets();
+        showToast(`Saved preset "${name}"`);
+      });
+
+      el.tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          if (target !== 'notch' && state.testToneActive) {
+            stopTestTone();
+          }
+
+          el.tabBtns.forEach(b => {
+            const active = b.dataset.tab === target;
+            b.setAttribute('aria-selected', String(active));
+            b.className = active
+              ? 'tab-btn flex-1 min-w-[100px] py-2.5 px-4 rounded-xl text-sm font-medium transition-all bg-slate-800 text-tealAccent shadow-sm'
+              : 'tab-btn flex-1 min-w-[100px] py-2.5 px-4 rounded-xl text-sm font-medium transition-all text-mutedText hover:text-warmText';
+          });
+
+          document.querySelectorAll('.tab-panel').forEach(panel => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+        });
+      });
+
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        updateNotchUI();
+        renderPresets();
+      });
+    })();
+  </script>
+</body>
+</html>
